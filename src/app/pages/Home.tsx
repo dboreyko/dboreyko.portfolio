@@ -1,7 +1,8 @@
-import { Placeholder } from "../components/ui/Placeholder";
 import { Link } from "react-router";
-import { Video, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
+import { Placeholder } from "../components/ui/Placeholder";
+import { archive, experiences, mediaItems, projects, skillCategories } from "./portfolioData";
 
 export function Home() {
   return (
@@ -53,10 +54,17 @@ function HeroSection() {
         </div>
         
         <div className="relative w-full aspect-[4/3] bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800/50">
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <Video className="w-5 h-5 text-zinc-600" />
-            <span className="text-xs text-zinc-600 font-medium">MP4 Video Placeholder</span>
-          </div>
+          <video
+            className="h-full w-full object-cover"
+            src="/drone_placeholder.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls
+          >
+            Your browser does not support the video tag.
+          </video>
         </div>
 
         <div className="text-[11px] text-zinc-500 leading-relaxed">
@@ -69,82 +77,6 @@ function HeroSection() {
 
 function ProjectsSection() {
   const [showArchive, setShowArchive] = useState(false);
-
-  const projects = [
-    {
-      id: "micro-drone",
-      title: "Portable Micro Cinematic Drone",
-      status: "Built & Tested (2026)",
-      role: "Hardware & Systems Designer",
-      methods: ["FPV", "UAV", "Li-ion", "PA6-CF", "Analog Video", "Flight Testing"],
-      result: "Built a compact endurance-focused FPV platform and refined weight, power, and camera placement for stable cinematic flight.",
-      summary: "Designed and tested a lightweight FPV cinematic drone using a PA6-CF frame, dual Li-ion power architecture, analog FPV operation, and a RunCam Thumb recording system.",
-      image: "https://images.unsplash.com/photo-1776963638301-513cbd37eadd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXJib24lMjBmaWJlciUyMGFlcm9zcGFjZXxlbnwxfHx8fDE3NzkyMjQ0MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    },
-    {
-      id: "airbrakes",
-      title: "Airbrakes System — Alabama Rocketry",
-      status: "Team Lead / Prototype Development (2025–2026)",
-      role: "Mechanical Systems Lead",
-      methods: ["Rocketry", "CAD", "Servo Actuation", "Arduino", "Fabrication", "Systems Integration"],
-      result: "Advanced the system significantly under a compressed timeline and learned how mechanical design, electronics, safety requirements, and team coordination affect whether a system is competition-ready.",
-      summary: "Led mechanical airbrake development after inheriting a delayed system mid-cycle. Worked through CAD revisions, printed prototypes, servo actuation, Arduino integration, tight-tolerance fitment, and integration constraints inside a rocket airframe.",
-      image: "https://images.unsplash.com/photo-1778034499048-2723ed47a30b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyb2NrZXQlMjBsYXVuY2glMjBwYWR8ZW58MXx8fHwxNzc5MjI0NDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    },
-    {
-      id: "5-inch-fpv",
-      title: "5-Inch FPV Freestyle Drone",
-      status: "Built & Tested (2025)",
-      role: "Builder & Pilot",
-      methods: ["FPV", "Soldering", "ESCs", "Brushless Motors", "Flight Testing", "Analog Video"],
-      result: "Achieved approximately 12-minute max flight time and around 1.3 miles tested range while building practical experience in wiring, tuning, repair, and real-world FPV flight.",
-      summary: "Scratch-built an analog FPV quadcopter with ESCs, brushless motors, custom wiring, soldering, tuning, and flight testing.",
-      placeholder: "flight footage pending"
-    },
-    {
-      id: "autonomous-tracker",
-      title: "Autonomous Quadcopter System",
-      status: "Research / Pre-Build Phase",
-      role: "Systems Integrator",
-      methods: ["Autonomy", "Raspberry Pi", "OpenCV", "LiDAR", "Cube Orange+", "UAV Systems"],
-      result: "Defined a staged development path for vision, tracking, gimbal/sensor integration, flight platform setup, and future autonomous behavior.",
-      summary: "Early-stage autonomous UAV platform using Raspberry Pi 5, LiDAR, Cube Orange+ flight controller, and OpenCV research. Current focus is computer vision fundamentals, system architecture, and hardware planning before full integration.",
-      placeholder: "system architecture diagram"
-    }
-  ];
-
-  const archive = [
-    {
-      title: "Variable Power Supply Bench",
-      desc: "Built a 48V / 10A variable bench power supply from an AC converter and step-down converter, integrating wiring, soldering, and circuit safety into a low-cost shop tool.",
-      tags: ["Power Systems", "Soldering", "Wiring", "Circuit Safety"]
-    },
-    {
-      title: "Engineering Portfolio Website",
-      desc: "Designed and built this portfolio through Figma, front-end implementation, and AI-assisted iteration focused on technical storytelling and performance.",
-      tags: ["Figma", "Front-End", "Documentation", "AI-Assisted Workflow"]
-    },
-    {
-      title: "Custom Airsoft Accessories Business",
-      desc: "Designed and sold airsoft-compatible launchers and BB accessories using Fusion 360, 3D printing, customer feedback, and small-scale production.",
-      tags: ["Fusion 360", "3D Printing", "Product Design", "Small Business"]
-    },
-    {
-      title: "ESP32 Camera Experiments",
-      desc: "Experiments with ESP32 camera setup, debugging, embedded hardware, and basic wireless video workflow.",
-      tags: ["ESP32", "Embedded", "Camera", "Debugging"]
-    },
-    {
-      title: "CAD Experiments",
-      desc: "Additional Fusion 360 designs, prototype mechanisms, 3D-printed parts, and mechanical design studies.",
-      tags: ["Fusion 360", "CAD", "3D Printing", "Prototyping"]
-    },
-    {
-      title: "Drone Repairs & Older Builds",
-      desc: "Repair work, tuning, wiring fixes, frame experiments, and smaller FPV platform testing.",
-      tags: ["FPV", "Repair", "Tuning", "Wiring"]
-    }
-  ];
 
   return (
     <section id="projects" className="scroll-mt-24 space-y-8">
@@ -243,29 +175,6 @@ function ProjectsSection() {
 }
 
 function SkillsSection() {
-  const categories = [
-    {
-      title: "Aerospace / UAV Systems",
-      skills: ["FPV drone building & tuning", "UAV systems integration", "Flight testing", "Analog video systems", "Flight controllers", "Endurance & weight optimization"]
-    },
-    {
-      title: "Mechanical / Fabrication",
-      skills: ["Fusion 360 (5+ years)", "3D printing & prototyping", "PA6-CF / carbon-fiber-related fabrication", "Mechanical mechanisms", "Servo linkages", "Tight-tolerance fitment"]
-    },
-    {
-      title: "Electronics / Embedded",
-      skills: ["Soldering & wiring", "ESC & brushless motor integration", "Power distribution", "Arduino / C++ basics", "Raspberry Pi hardware", "LiDAR & sensor integration", "Basic PCB layout and circuit diagrams"]
-    },
-    {
-      title: "Software / Tools",
-      skills: ["Python", "C++ / Arduino", "OpenCV learning", "Excel", "AI-assisted front-end iteration", "Technical documentation"]
-    },
-    {
-      title: "Languages",
-      skills: ["English — Native", "Russian — Fluent", "Spanish — Conversational", "Japanese — Basic"]
-    }
-  ];
-
   return (
     <section id="skills" className="scroll-mt-24 space-y-6">
       <h2 className="text-lg font-medium tracking-tight text-zinc-100 border-b border-zinc-900 pb-3">
@@ -273,7 +182,7 @@ function SkillsSection() {
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-8">
-        {categories.map((cat, i) => (
+        {skillCategories.map((cat, i) => (
           <div key={i}>
             <h3 className="text-sm font-medium text-zinc-200 mb-3">{cat.title}</h3>
             <ul className="space-y-2">
@@ -292,42 +201,6 @@ function SkillsSection() {
 }
 
 function ExperienceSection() {
-  const experiences = [
-    {
-      role: "Aerospace Engineering Student",
-      org: "University of Alabama",
-      meta: "STEM Path to MBA, Honors College",
-      date: "Present"
-    },
-    {
-      role: "Airbrakes Team Lead — Mechanical Systems",
-      org: "Alabama Rocketry Association",
-      meta: "IREC / Rocketry Development",
-      date: "2025 - 2026"
-    },
-    {
-      role: "Member",
-      org: "AIAA",
-      meta: "American Institute of Aeronautics and Astronautics",
-      date: "Present"
-    },
-    {
-      role: "Lived and studied independently in Sapporo, Japan",
-      org: "Study Abroad — Hokkaido International School",
-      date: "2024 - 2025"
-    },
-    {
-      role: "CourseCo mechanic & outdoor service, window/solar cleaning venture, and restaurant operations experience",
-      org: "Work / Business Experience",
-      date: "2023 - 2024"
-    },
-    {
-      role: "Public speaking / youth mentoring and 100+ hours with Council on Aging",
-      org: "Leadership & Volunteering",
-      date: "2021 - Present"
-    }
-  ];
-
   return (
     <section id="experience" className="scroll-mt-24 space-y-6">
       <h2 className="text-lg font-medium tracking-tight text-zinc-100 border-b border-zinc-900 pb-3">
@@ -363,12 +236,7 @@ function MediaSection() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {[
-          { title: "Flight Footage — Micro Drone DVR to HD Comparison", placeholder: "Flight Footage" },
-          { title: "Test Log — Airbrakes Mechanism Fitment Review", placeholder: "Test Log" },
-          { title: "Build Log — 5-Inch Quadcopter Build Timelapse", placeholder: "Build Log" },
-          { title: "Design Notes — Autonomous Quadcopter System Architecture", placeholder: "Design Notes" }
-        ].map((vid, i) => (
+        {mediaItems.map((vid, i) => (
           <div key={i} className="group block rounded-md bg-zinc-900/20 border border-zinc-800/30 overflow-hidden">
             <div className="aspect-video bg-zinc-900/30 flex items-center justify-center p-2">
               <Placeholder label={vid.placeholder} type="youtube" className="h-full border-none bg-transparent" />
