@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Video, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { Placeholder } from "../components/ui/Placeholder";
 import { archive, experiences, mediaItems, projects, skillCategories } from "./portfolioData";
@@ -54,10 +54,17 @@ function HeroSection() {
         </div>
         
         <div className="relative w-full aspect-[4/3] bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800/50">
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <Video className="w-5 h-5 text-zinc-600" />
-            <span className="text-xs text-zinc-600 font-medium">MP4 Video Placeholder</span>
-          </div>
+          <video
+            className="h-full w-full object-cover"
+            src="/drone_placeholder.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls
+          >
+            Your browser does not support the video tag.
+          </video>
         </div>
 
         <div className="text-[11px] text-zinc-500 leading-relaxed">
