@@ -2,63 +2,12 @@ import { useParams, Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { Placeholder } from "../components/ui/Placeholder";
 
-const projectDB: Record<string, any> = {
-  "micro-drone": {
-    title: "Portable Micro Cinematic Drone",
-    status: "Active",
-    date: "2026",
-    summary: "Lightweight FPV cinematic drone using a PA6-CF frame, dual Li-ion power architecture, analog FPV operation, and RunCam Thumb recording. Designed for compact endurance flight and stable cinematic footage.",
-    tags: ["FPV", "UAV", "Li-ion", "PA6-CF", "Analog Video"],
-    problem: "Existing cinematic FPV drones are either too large to be truly portable for field operations, or too small to carry high-quality recording equipment with adequate flight times.",
-    constraints: ["Sub-250g target weight", "Must carry external HD camera (RunCam)", "Minimum 8-minute endurance", "High durability for field crashes"],
-    designProcess: "Evaluated multiple frame materials before selecting PA6-CF for its stiffness-to-weight ratio. Calculated thrust requirements and selected motors optimized for Li-ion cell discharge rates rather than standard LiPo packs.",
-    techStack: ["Betaflight", "PA6-CF Frame", "Li-ion 18650 Cells", "RunCam Thumb Pro", "Analog VTX"],
-    iterations: [
-      "V1: Standard carbon frame, too heavy, poor flight time.",
-      "V2: Switched to PA6-CF, optimized motor kv for Li-ion packs, yielding +40% endurance."
-    ],
-    failures: "Initial wiring gauge was too thin for peak current draw, causing voltage sag and early low-battery warnings. Re-wired with thicker gauge and optimized soldering joints.",
-    results: "Achieved targeted flight time. Smooth footage acquisition. Frame survived 10+ hard field crashes with no structural failure.",
-    youtubeLink: true,
-  },
-  "airbrakes": {
-    title: "Airbrakes System — Alabama Rocketry",
-    status: "Completed Prototype",
-    date: "2025–2026",
-    summary: "Led mechanical airbrake development after inheriting a delayed system mid-cycle. Advanced CAD, prototyping, servo actuation, Arduino integration, tight-tolerance fitment, and carbon fiber-compatible fabrication.",
-    tags: ["Rocketry", "CAD", "Servo Actuation", "Arduino"],
-    problem: "Inherited a critically delayed airbrake mechanism mid-cycle that needed to integrate into a high-powered rocket payload section without compromising structural integrity.",
-    constraints: ["Severe time constraints", "Strict space limitations within the airframe", "Must interface with existing flight computer", "High aerodynamic loading at deployment"],
-    designProcess: "Conducted an immediate system audit. Scrapped overly complex linkages in favor of a direct-drive servo mechanism to increase reliability. Transitioned to 3D printed prototyping for rapid fit-checks before final fabrication.",
-    techStack: ["Fusion 360", "Arduino", "High-Torque Servos", "Carbon Fiber", "3D Printing (PETG)"],
-    iterations: [
-      "Prototype 1: Fitment test, tolerances too loose causing binding.",
-      "Prototype 2: Adjusted tolerances, verified servo throw limits.",
-      "Final: Carbon fiber compatible integration."
-    ],
-    failures: "System did not fully qualify for flight due to timeline limitations inherited at the start. However, the mechanism itself was successfully bench-tested.",
-    results: "Advanced a dead project to a functional bench prototype. Learned crucial lessons about system integration, inheriting technical debt, and managing deadlines.",
-    youtubeLink: false,
-  }
-};
+import { caseStudyProjects, fallbackCaseStudy } from "./portfolioData";
 
 export function CaseStudy() {
   const { projectId } = useParams();
   
-  const data = projectDB[projectId as string] || {
-    title: "Project Documentation",
-    status: "Archived",
-    date: "202X",
-    summary: "Technical documentation currently unavailable.",
-    tags: ["Archived"],
-    problem: "Data not found.",
-    constraints: ["N/A"],
-    designProcess: "N/A",
-    techStack: ["N/A"],
-    iterations: ["N/A"],
-    failures: "N/A",
-    results: "N/A"
-  };
+  const data = caseStudyProjects[projectId as string] ?? fallbackCaseStudy;
 
   return (
     <div className="max-w-3xl mx-auto w-full pb-12">
