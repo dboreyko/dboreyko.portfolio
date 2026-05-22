@@ -27,3 +27,15 @@ Compatibility note: Decap may request `/config.yml` on some hosts/redirect flows
 
 Diary entries are stored as markdown in `content/diary`.
 
+
+### GitHub OAuth setup (required for login)
+
+For Vercel deployments, `/api/auth` and `/api/callback` are provided by this repo, but you must configure a GitHub OAuth App and Vercel env vars:
+
+1. In GitHub Developer Settings, create an OAuth App.
+2. Set **Authorization callback URL** to `https://dboreyko.com/api/callback` (or your preview domain callback for testing).
+3. In Vercel project settings, add:
+   - `GITHUB_CLIENT_ID`
+   - `GITHUB_CLIENT_SECRET`
+4. Redeploy, then open `/admin/` and click **Login with GitHub**.
+
