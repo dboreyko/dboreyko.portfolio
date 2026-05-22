@@ -21,7 +21,9 @@ Configure that endpoint before production editing.
 ### Local quick start
 
 - Run `npm run dev`
-- Open `http://localhost:5173/admin`
+- Open `http://localhost:5173/admin/` (with trailing slash)
+
+Compatibility note: Decap may request `/config.yml` on some hosts/redirect flows, so this repo also includes `public/config.yml` as a mirror of `public/admin/config.yml`.
 
 Diary entries are stored as markdown in `content/diary`.
 

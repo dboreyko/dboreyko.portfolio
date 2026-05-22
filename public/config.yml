@@ -1,0 +1,25 @@
+backend:
+  name: github
+  repo: dboreyko/dboreyko.portfolio
+  branch: main
+  base_url: https://dboreyko.com
+  auth_endpoint: api/auth
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "diary"
+    label: "Engineering Diary"
+    folder: "content/diary"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Project", name: "project", widget: "string" }
+      - { label: "Status", name: "status", widget: "select", options: ["exploring", "building", "blocked", "shipped"] }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
