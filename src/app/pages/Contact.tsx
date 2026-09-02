@@ -1,0 +1,4 @@
+export function Contact() {
+  return <section className="contact-screen"><p className="overline text-black/55">Contact</p><h1>Want to talk?<br />I’d love to hear from you.</h1><p>I’m interested in aerospace, UAV, autonomy, hardware, and hands-on engineering opportunities.</p><div className="mt-12 flex flex-col gap-3 sm:flex-row"><ContactLink href="mailto:dboreyko@crimsonua.edu" label="Email" /><ContactLink href="https://linkedin.com/in/dimitryboreyko" label="LinkedIn" /><ContactLink href="https://github.com/dboreyko" label="GitHub" /></div></section>;
+}
+function ContactLink({ href, label }: { href: string; label: string }) { return <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex min-w-44 justify-between border border-black/50 px-5 py-4 font-semibold transition hover:bg-black hover:text-white">{label}<span>↗</span></a>; }

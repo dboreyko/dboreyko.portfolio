@@ -10,8 +10,9 @@ export function CaseStudy() {
   const data = caseStudyProjects[projectId as string] ?? fallbackCaseStudy;
 
   return (
-    <div className="max-w-3xl mx-auto w-full pb-12">
-      <Link to="/#projects" className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-100 transition-colors mb-10">
+    <div className="min-h-screen w-full bg-[#09090b] px-6 pb-20 pt-36 text-zinc-300">
+      <div className="mx-auto max-w-3xl">
+      <Link to="/work" className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-100 transition-colors mb-10">
         <ChevronLeft className="w-4 h-4" /> Back to Projects
       </Link>
 
@@ -33,6 +34,7 @@ export function CaseStudy() {
 
       <div className="rounded-md overflow-hidden bg-zinc-900/50 mb-14">
         <Placeholder label="Primary System Media" type="cad" aspectRatio="aspect-video" className="border-none" />
+      </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">
