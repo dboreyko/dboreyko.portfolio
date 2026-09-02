@@ -8,7 +8,7 @@ function DevelopmentNotice() {
   return (
     <section className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-6 py-7 md:px-8 md:py-9">
       <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-amber-300/90">Early development notice</p>
-      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-amber-100">This portfolio is in active early development.</h2>
+      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-tight text-amber-100">This portfolio is in early development.</h2>
       <p className="mt-3 max-w-3xl text-sm md:text-base leading-relaxed text-amber-100/80">
         Many project entries currently use placeholders for photos, videos, documentation, and detailed engineering write-ups while builds are still being tested and published.
       </p>
